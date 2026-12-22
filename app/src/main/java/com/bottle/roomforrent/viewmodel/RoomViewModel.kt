@@ -1,6 +1,7 @@
 package com.bottle.roomforrent.viewmodel
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.bottle.roomforrent.data.RoomRepository
 import com.bottle.roomforrent.model.DefaultAmenities
@@ -49,9 +50,8 @@ private fun filterRoomList(roomList: List<Room>, filter: FilterState): List<Room
     }
 }
 
-class RoomViewModel(
-    private val repository: RoomRepository = RoomRepository()
-) : ViewModel() {
+class RoomViewModel(application: Application) : AndroidViewModel(application) {
+    private val repository: RoomRepository = RoomRepository(application)
 
     private val _currentScreen = MutableStateFlow<Screen>(Screen.Home)
     val currentScreen: StateFlow<Screen> = _currentScreen.asStateFlow()
@@ -61,37 +61,44 @@ class RoomViewModel(
 
     val districts: List<String> = repository.districts
 
+    private val _rooms = MutableStateFlow<List<Room>>(repository.getRooms())
+
     private val _filteredRooms = MutableStateFlow<List<Room>>(
-        filterRoomList(repository.rooms.value, FilterState())
+        filterRoomList(_rooms.value, FilterState())
     )
     val filteredRooms: StateFlow<List<Room>> = _filteredRooms.asStateFlow()
 
     private val _favoriteRooms = MutableStateFlow<List<Room>>(
-        repository.rooms.value.filter { it.isFavorite }
+        _rooms.value.filter { it.isFavorite }
     )
     val favoriteRooms: StateFlow<List<Room>> = _favoriteRooms.asStateFlow()
 
     init {
         viewModelScope.launch {
-            combine(repository.rooms, _filterState) { roomList, filter ->
+            combine(_rooms, _filterState) { roomList, filter ->
                 filterRoomList(roomList, filter)
             }.collect { filtered ->
                 _filteredRooms.value = filtered
             }
         }
-        viewModelScope.launch {
-            repository.rooms.collect { roomList ->
-                _favoriteRooms.value = roomList.filter { it.isFavorite }
-            }
-        }
+    }
+
+    private fun refreshRooms() {
+        val latest = repository.getRooms()
+        _rooms.value = latest
+        _favoriteRooms.value = latest.filter { it.isFavorite }
     }
 
     fun navigateTo(screen: Screen) {
+        if (screen is Screen.Home || screen is Screen.Favorites) {
+            refreshRooms()
+        }
         _currentScreen.value = screen
     }
 
     fun toggleFavorite(roomId: String) {
         repository.toggleFavorite(roomId)
+        refreshRooms()
     }
 
     fun updateSearchQuery(query: String) {
@@ -129,7 +136,6 @@ class RoomViewModel(
         return repository.getRoomById(roomId)
     }
 
-    // Landlord post new room functionality
     fun createAndPostRoom(
         title: String,
         price: Double,
@@ -167,6 +173,7 @@ class RoomViewModel(
             createdDate = "Vừa xong"
         )
         repository.addRoom(newRoom)
+        refreshRooms()
         _currentScreen.value = Screen.Home
         return true
     }
