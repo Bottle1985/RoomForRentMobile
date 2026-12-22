@@ -42,9 +42,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.model.DefaultAmenities
 import com.bottle.roomforrent.model.RoomCategory
 import com.bottle.roomforrent.viewmodel.RoomViewModel
@@ -68,6 +70,11 @@ fun PostRoomScreen(
     var landlordPhone by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var selectedAmenityIds by remember { mutableStateOf(setOf("wifi", "ac", "loft")) }
+
+    val strMissingFields = stringResource(R.string.post_error_missing_fields)
+    val strSuccessToast = stringResource(R.string.post_success_toast)
+    val strDefaultDesc = stringResource(R.string.default_room_description)
+    val strDefaultLandlord = stringResource(R.string.default_landlord_name)
 
     Column(
         modifier = modifier
@@ -101,12 +108,12 @@ fun PostRoomScreen(
                 Spacer(modifier = Modifier.width(12.dp))
                 Column {
                     Text(
-                        text = "Đăng tin cho thuê phòng",
+                        text = stringResource(R.string.post_room_header_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "Kết nối trực tiếp với người thuê phòng",
+                        text = stringResource(R.string.post_room_header_subtitle),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -126,15 +133,15 @@ fun PostRoomScreen(
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it },
-                label = { Text("Tiêu đề tin đăng *") },
-                placeholder = { Text("VD: Phòng trọ gác đúc, ban công gần ĐH HUTECH") },
+                label = { Text(stringResource(R.string.post_title_label)) },
+                placeholder = { Text(stringResource(R.string.post_title_placeholder)) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp)
             )
 
             // Category Selection
             Text(
-                text = "Loại hình phòng *",
+                text = stringResource(R.string.post_category_label),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -160,7 +167,7 @@ fun PostRoomScreen(
                 OutlinedTextField(
                     value = priceText,
                     onValueChange = { priceText = it },
-                    label = { Text("Giá (tr/tháng)") },
+                    label = { Text(stringResource(R.string.price_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp)
@@ -169,7 +176,7 @@ fun PostRoomScreen(
                 OutlinedTextField(
                     value = depositText,
                     onValueChange = { depositText = it },
-                    label = { Text("Cọc (tr)") },
+                    label = { Text(stringResource(R.string.deposit_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp)
@@ -178,7 +185,7 @@ fun PostRoomScreen(
                 OutlinedTextField(
                     value = areaText,
                     onValueChange = { areaText = it },
-                    label = { Text("Diện tích m²") },
+                    label = { Text(stringResource(R.string.area_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp)
@@ -189,14 +196,14 @@ fun PostRoomScreen(
             OutlinedTextField(
                 value = address,
                 onValueChange = { address = it },
-                label = { Text("Địa chỉ chi tiết *") },
-                placeholder = { Text("VD: 128/15 Điện Biên Phủ, Phường 15") },
+                label = { Text(stringResource(R.string.address_label)) },
+                placeholder = { Text(stringResource(R.string.address_placeholder)) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp)
             )
 
             Text(
-                text = "Quận / Huyện *",
+                text = stringResource(R.string.district_label),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -222,8 +229,8 @@ fun PostRoomScreen(
                 OutlinedTextField(
                     value = landlordName,
                     onValueChange = { landlordName = it },
-                    label = { Text("Tên chủ nhà / LH") },
-                    placeholder = { Text("Chú Minh") },
+                    label = { Text(stringResource(R.string.landlord_name_label)) },
+                    placeholder = { Text(stringResource(R.string.landlord_name_placeholder)) },
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp)
                 )
@@ -231,7 +238,7 @@ fun PostRoomScreen(
                 OutlinedTextField(
                     value = landlordPhone,
                     onValueChange = { landlordPhone = it },
-                    label = { Text("Số điện thoại *") },
+                    label = { Text(stringResource(R.string.phone_label)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                     modifier = Modifier.weight(1f),
                     shape = RoundedCornerShape(12.dp)
@@ -240,7 +247,7 @@ fun PostRoomScreen(
 
             // Amenities Checklist
             Text(
-                text = "Tiện ích có sẵn",
+                text = stringResource(R.string.amenities_label),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold
             )
@@ -274,8 +281,8 @@ fun PostRoomScreen(
             OutlinedTextField(
                 value = description,
                 onValueChange = { description = it },
-                label = { Text("Mô tả chi tiết phòng trọ") },
-                placeholder = { Text("Mô tả về tình trạng phòng, giờ giấc, nội thất, khu vực xung quanh...") },
+                label = { Text(stringResource(R.string.description_label)) },
+                placeholder = { Text(stringResource(R.string.description_placeholder)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp),
@@ -293,7 +300,7 @@ fun PostRoomScreen(
                     val area = areaText.toDoubleOrNull() ?: 20.0
 
                     if (title.isBlank() || address.isBlank() || landlordPhone.isBlank()) {
-                        Toast.makeText(context, "Vui lòng nhập đầy đủ tiêu đề, địa chỉ và số điện thoại!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, strMissingFields, Toast.LENGTH_SHORT).show()
                     } else {
                         val success = viewModel.createAndPostRoom(
                             title = title,
@@ -303,13 +310,13 @@ fun PostRoomScreen(
                             address = address,
                             district = selectedDistrict,
                             category = selectedCategory,
-                            description = description.ifBlank { "Phòng trọ đẹp, an ninh, thoáng mát." },
-                            landlordName = landlordName.ifBlank { "Chủ trọ" },
+                            description = description.ifBlank { strDefaultDesc },
+                            landlordName = landlordName.ifBlank { strDefaultLandlord },
                             landlordPhone = landlordPhone,
                             selectedAmenityIds = selectedAmenityIds.toList()
                         )
                         if (success) {
-                            Toast.makeText(context, "Đã đăng tin thành công!", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, strSuccessToast, Toast.LENGTH_LONG).show()
                         }
                     }
                 },
@@ -328,7 +335,7 @@ fun PostRoomScreen(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "ĐĂNG TIN NGAY",
+                    text = stringResource(R.string.post_button_text),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium
                 )

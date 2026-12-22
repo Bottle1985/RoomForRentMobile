@@ -30,8 +30,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.ui.components.RoomCard
 import com.bottle.roomforrent.viewmodel.RoomViewModel
 
@@ -77,12 +79,12 @@ fun FavoritesScreen(
                 Spacer(modifier = Modifier.size(12.dp))
                 Column {
                     Text(
-                        text = "Phòng trọ đã lưu",
+                        text = stringResource(R.string.favorites_header_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "${favoriteRooms.size} phòng trọ yêu thích",
+                        text = stringResource(R.string.favorites_count_format, favoriteRooms.size),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -114,20 +116,20 @@ fun FavoritesScreen(
                 }
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Chưa lưu phòng trọ nào",
+                    text = stringResource(R.string.empty_favorites_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Nhấn vào biểu tượng trái tim ở danh sách phòng để lưu lại phòng trọ bạn yêu thích.",
+                    text = stringResource(R.string.empty_favorites_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp)
                 )
                 Spacer(modifier = Modifier.height(24.dp))
                 Button(onClick = onExploreClick) {
-                    Text("Khám phá phòng ngay")
+                    Text(stringResource(R.string.explore_rooms_button))
                 }
             }
         } else {

@@ -34,10 +34,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.model.Room
 
 @Composable
@@ -121,7 +123,7 @@ fun RoomCard(
                 ) {
                     Icon(
                         imageVector = if (room.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                        contentDescription = "Lưu phòng",
+                        contentDescription = stringResource(R.string.save_room_desc),
                         tint = if (room.isFavorite) Color(0xFFEF4444) else Color.White,
                         modifier = Modifier.size(20.dp)
                     )
@@ -136,7 +138,7 @@ fun RoomCard(
                     color = Color(0xFF0D9488) // Vibrant Teal
                 ) {
                     Text(
-                        text = "${room.price} triệu/tháng",
+                        text = stringResource(R.string.price_per_month_format, room.price),
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                         color = Color.White,
                         fontWeight = FontWeight.Bold,
@@ -185,7 +187,7 @@ fun RoomCard(
                     Spacer(modifier = Modifier.width(8.dp))
 
                     Text(
-                        text = "${room.area} m²",
+                        text = stringResource(R.string.area_format, room.area),
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.secondary,
@@ -231,13 +233,13 @@ fun RoomCard(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.CheckCircle,
-                                contentDescription = "Đã xác thực",
+                                contentDescription = stringResource(R.string.verified_badge),
                                 tint = Color(0xFF10B981),
                                 modifier = Modifier.size(14.dp)
                             )
                             Spacer(modifier = Modifier.width(2.dp))
                             Text(
-                                text = "Đã xác thực",
+                                text = stringResource(R.string.verified_badge),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color(0xFF10B981),
                                 fontWeight = FontWeight.Medium
@@ -247,20 +249,5 @@ fun RoomCard(
                 }
             }
         }
-    }
-}
-
-@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
-@Composable
-fun RoomCardPreview() {
-    val sampleRoom = androidx.compose.runtime.remember {
-        com.bottle.roomforrent.data.RoomRepository().rooms.value.first()
-    }
-    com.bottle.roomforrent.ui.theme.RoomForRentTheme {
-        RoomCard(
-            room = sampleRoom,
-            onClick = {},
-            onFavoriteClick = {}
-        )
     }
 }

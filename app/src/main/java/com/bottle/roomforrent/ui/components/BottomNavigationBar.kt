@@ -14,6 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.viewmodel.Screen
 
 data class NavItem(
@@ -22,25 +24,25 @@ data class NavItem(
     val icon: ImageVector
 )
 
-val NavItems = listOf(
-    NavItem(Screen.Home, "Trang chủ", Icons.Default.Home),
-    NavItem(Screen.Favorites, "Yêu thích", Icons.Default.Favorite),
-    NavItem(Screen.PostRoom, "Đăng tin", Icons.Default.AddCircle),
-    NavItem(Screen.Profile, "Cá nhân", Icons.Default.Person)
-)
-
 @Composable
 fun BottomNavigationBar(
     currentScreen: Screen,
     onNavigate: (Screen) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val navItems = listOf(
+        NavItem(Screen.Home, stringResource(R.string.nav_home), Icons.Default.Home),
+        NavItem(Screen.Favorites, stringResource(R.string.nav_favorites), Icons.Default.Favorite),
+        NavItem(Screen.PostRoom, stringResource(R.string.nav_post), Icons.Default.AddCircle),
+        NavItem(Screen.Profile, stringResource(R.string.nav_profile), Icons.Default.Person)
+    )
+
     NavigationBar(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.surface,
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
-        NavItems.forEach { item ->
+        navItems.forEach { item ->
             val isSelected = currentScreen::class == item.screen::class
 
             NavigationBarItem(

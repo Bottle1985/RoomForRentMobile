@@ -27,16 +27,12 @@ import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Security
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
@@ -51,8 +47,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.viewmodel.RoomViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -63,6 +61,19 @@ fun ProfileScreen(
 ) {
     val context = LocalContext.current
     var isLandlordMode by remember { mutableStateOf(false) }
+
+    val strLandlordMode = stringResource(R.string.landlord_mode_title)
+    val strRenterMode = stringResource(R.string.renter_mode_title)
+    val strLandlordSub = stringResource(R.string.landlord_mode_subtitle)
+    val strRenterSub = stringResource(R.string.renter_mode_subtitle)
+
+    val strToastMyPosts = stringResource(R.string.toast_open_my_posts)
+    val strToastAppointments = stringResource(R.string.toast_open_appointments)
+    val strToastContracts = stringResource(R.string.toast_open_contracts)
+    val strToastVerify = stringResource(R.string.toast_send_verify)
+    val strToastHotline = stringResource(R.string.toast_call_hotline)
+    val strToastPassword = stringResource(R.string.toast_change_password)
+    val strToastLogout = stringResource(R.string.toast_logout)
 
     Column(
         modifier = modifier
@@ -98,13 +109,13 @@ fun ProfileScreen(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Nguyễn Văn Anh",
+                    text = stringResource(R.string.profile_name),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = "0987 654 321 • vananh@email.com",
+                    text = stringResource(R.string.profile_contact),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -128,12 +139,12 @@ fun ProfileScreen(
                     ) {
                         Column {
                             Text(
-                                text = if (isLandlordMode) "Chế độ Chủ Nhà Cho Thuê" else "Chế độ Người Tìm Phòng",
+                                text = if (isLandlordMode) strLandlordMode else strRenterMode,
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold
                             )
                             Text(
-                                text = if (isLandlordMode) "Quản lý phòng trọ & đăng tin" else "Tìm kiếm & lưu phòng trọ",
+                                text = if (isLandlordMode) strLandlordSub else strRenterSub,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -171,7 +182,7 @@ fun ProfileScreen(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
                     )
-                    Text("Tin đã đăng", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.stat_posted_rooms), style = MaterialTheme.typography.labelSmall)
                 }
             }
 
@@ -189,7 +200,7 @@ fun ProfileScreen(
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFEF4444)
                     )
-                    Text("Phòng đã lưu", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.stat_favorite_rooms), style = MaterialTheme.typography.labelSmall)
                 }
             }
 
@@ -207,7 +218,7 @@ fun ProfileScreen(
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF10B981)
                     )
-                    Text("Lịch hẹn xem", style = MaterialTheme.typography.labelSmall)
+                    Text(stringResource(R.string.stat_appointments), style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -219,7 +230,7 @@ fun ProfileScreen(
             modifier = Modifier.padding(horizontal = 16.dp)
         ) {
             Text(
-                text = "Quản lý & Tiện ích",
+                text = stringResource(R.string.section_management),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 8.dp)
@@ -233,33 +244,33 @@ fun ProfileScreen(
                 Column {
                     ProfileMenuItem(
                         icon = Icons.AutoMirrored.Filled.ListAlt,
-                        title = "Tin đăng của tôi",
-                        subtitle = "Quản lý phòng đã đăng cho thuê",
-                        onClick = { Toast.makeText(context, "Mở trang danh sách tin đăng", Toast.LENGTH_SHORT).show() }
+                        title = stringResource(R.string.menu_my_posts),
+                        subtitle = stringResource(R.string.menu_my_posts_sub),
+                        onClick = { Toast.makeText(context, strToastMyPosts, Toast.LENGTH_SHORT).show() }
                     )
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
                     ProfileMenuItem(
                         icon = Icons.Default.CalendarMonth,
-                        title = "Lịch hẹn xem phòng",
-                        subtitle = "Theo dõi các cuộc hẹn sắp tới",
-                        onClick = { Toast.makeText(context, "Mở trang lịch hẹn", Toast.LENGTH_SHORT).show() }
+                        title = stringResource(R.string.menu_appointments),
+                        subtitle = stringResource(R.string.menu_appointments_sub),
+                        onClick = { Toast.makeText(context, strToastAppointments, Toast.LENGTH_SHORT).show() }
                     )
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
                     ProfileMenuItem(
                         icon = Icons.AutoMirrored.Filled.Assignment,
-                        title = "Hợp đồng & Tiền cọc",
-                        subtitle = "Quản lý hợp đồng thuê phòng điện tử",
-                        onClick = { Toast.makeText(context, "Mở trang quản lý hợp đồng", Toast.LENGTH_SHORT).show() }
+                        title = stringResource(R.string.menu_contracts),
+                        subtitle = stringResource(R.string.menu_contracts_sub),
+                        onClick = { Toast.makeText(context, strToastContracts, Toast.LENGTH_SHORT).show() }
                     )
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
                     ProfileMenuItem(
                         icon = Icons.Default.VerifiedUser,
-                        title = "Xác minh Chủ Trọ Uy Tín",
-                        subtitle = "Tăng 80% tỷ lệ người xem phòng",
-                        onClick = { Toast.makeText(context, "Gửi yêu cầu xác minh chủ trọ", Toast.LENGTH_SHORT).show() }
+                        title = stringResource(R.string.menu_verify),
+                        subtitle = stringResource(R.string.menu_verify_sub),
+                        onClick = { Toast.makeText(context, strToastVerify, Toast.LENGTH_SHORT).show() }
                     )
                 }
             }
@@ -267,7 +278,7 @@ fun ProfileScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             Text(
-                text = "Cài đặt & Hỗ trợ",
+                text = stringResource(R.string.section_settings),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 8.dp)
@@ -281,26 +292,26 @@ fun ProfileScreen(
                 Column {
                     ProfileMenuItem(
                         icon = Icons.AutoMirrored.Filled.HelpOutline,
-                        title = "Trung tâm trợ giúp & Hotline",
-                        subtitle = "Tổng đài 1900 1234 (8:00 - 21:00)",
-                        onClick = { Toast.makeText(context, "Gọi tổng đài hỗ trợ 1900 1234", Toast.LENGTH_SHORT).show() }
+                        title = stringResource(R.string.menu_help),
+                        subtitle = stringResource(R.string.menu_help_sub),
+                        onClick = { Toast.makeText(context, strToastHotline, Toast.LENGTH_SHORT).show() }
                     )
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
                     ProfileMenuItem(
                         icon = Icons.Default.Lock,
-                        title = "Bảo mật & Đổi mật khẩu",
-                        subtitle = "Cập nhật mật khẩu tài khoản",
-                        onClick = { Toast.makeText(context, "Trang đổi mật khẩu", Toast.LENGTH_SHORT).show() }
+                        title = stringResource(R.string.menu_security),
+                        subtitle = stringResource(R.string.menu_security_sub),
+                        onClick = { Toast.makeText(context, strToastPassword, Toast.LENGTH_SHORT).show() }
                     )
                     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
 
                     ProfileMenuItem(
                         icon = Icons.AutoMirrored.Filled.Logout,
-                        title = "Đăng xuất tài khoản",
+                        title = stringResource(R.string.menu_logout),
                         subtitle = "",
                         iconTint = Color(0xFFEF4444),
-                        onClick = { Toast.makeText(context, "Đã đăng xuất tài khoản", Toast.LENGTH_SHORT).show() }
+                        onClick = { Toast.makeText(context, strToastLogout, Toast.LENGTH_SHORT).show() }
                     )
                 }
             }

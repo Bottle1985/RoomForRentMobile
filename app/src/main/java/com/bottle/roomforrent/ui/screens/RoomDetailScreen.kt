@@ -34,7 +34,6 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Message
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.Star
@@ -43,7 +42,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -66,9 +64,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.model.Room
 import com.bottle.roomforrent.viewmodel.RoomViewModel
 
@@ -87,20 +87,25 @@ fun RoomDetailScreen(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            Text("Không tìm thấy thông tin phòng")
+            Text(stringResource(R.string.room_not_found))
         }
         return
     }
 
+    val strScheduleToast = context.getString(R.string.schedule_toast_format, room.landlordName)
+    val strShareChooser = stringResource(R.string.share_chooser_title)
+    val strShareText = context.getString(R.string.share_text_format, room.title, room.price, room.district)
+    val strSmsBody = context.getString(R.string.sms_body_format, room.title)
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Chi tiết phòng trọ") },
+                title = { Text(stringResource(R.string.room_detail_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Quay lại"
+                            contentDescription = stringResource(R.string.back_desc)
                         )
                     }
                 },
@@ -109,21 +114,21 @@ fun RoomDetailScreen(
                         onClick = {
                             val sendIntent: Intent = Intent().apply {
                                 action = Intent.ACTION_SEND
-                                putExtra(Intent.EXTRA_TEXT, "Xem phòng trọ này: ${room.title} - Giá: ${room.price}tr/tháng tại ${room.district}")
+                                putExtra(Intent.EXTRA_TEXT, strShareText)
                                 type = "text/plain"
                             }
-                            context.startActivity(Intent.createChooser(sendIntent, "Chia sẻ phòng trọ"))
+                            context.startActivity(Intent.createChooser(sendIntent, strShareChooser))
                         }
                     ) {
                         Icon(
                             imageVector = Icons.Default.Share,
-                            contentDescription = "Chia sẻ"
+                            contentDescription = stringResource(R.string.share_chooser_title)
                         )
                     }
                     IconButton(onClick = { viewModel.toggleFavorite(room.id) }) {
                         Icon(
                             imageVector = if (room.isFavorite) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                            contentDescription = "Lưu phòng",
+                            contentDescription = stringResource(R.string.save_room_desc),
                             tint = if (room.isFavorite) Color(0xFFEF4444) else MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -147,7 +152,7 @@ fun RoomDetailScreen(
                 ) {
                     OutlinedButton(
                         onClick = {
-                            Toast.makeText(context, "Đã gửi yêu cầu hẹn lịch xem phòng đến ${room.landlordName}!", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, strScheduleToast, Toast.LENGTH_LONG).show()
                         },
                         modifier = Modifier
                             .weight(1f)
@@ -160,7 +165,7 @@ fun RoomDetailScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Hẹn xem phòng", fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.schedule_button), fontWeight = FontWeight.Bold)
                     }
 
                     Button(
@@ -185,7 +190,7 @@ fun RoomDetailScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Gọi chủ nhà", fontWeight = FontWeight.Bold, color = Color.White)
+                        Text(stringResource(R.string.call_landlord_button), fontWeight = FontWeight.Bold, color = Color.White)
                     }
                 }
             }
@@ -243,7 +248,7 @@ fun RoomDetailScreen(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "Phòng đã xác thực",
+                                text = stringResource(R.string.verified_room),
                                 color = Color.White,
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold
@@ -277,7 +282,7 @@ fun RoomDetailScreen(
                     }
 
                     Text(
-                        text = "Đăng ${room.createdDate}",
+                        text = stringResource(R.string.created_date_format, room.createdDate),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -311,13 +316,13 @@ fun RoomDetailScreen(
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = "Giá thuê",
+                                text = stringResource(R.string.price_label_detail),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "${room.price} tr/tháng",
+                                text = stringResource(R.string.price_per_month_format, room.price),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF0D9488)
@@ -326,13 +331,13 @@ fun RoomDetailScreen(
 
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = "Diện tích",
+                                text = stringResource(R.string.area_label_detail),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "${room.area} m²",
+                                text = stringResource(R.string.area_format, room.area),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -341,13 +346,13 @@ fun RoomDetailScreen(
 
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = "Tiền cọc",
+                                text = stringResource(R.string.deposit_label_detail),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Spacer(modifier = Modifier.height(4.dp))
                             Text(
-                                text = "${room.deposit} tr",
+                                text = stringResource(R.string.deposit_format, room.deposit),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.secondary
@@ -380,7 +385,7 @@ fun RoomDetailScreen(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Địa chỉ phòng",
+                                text = stringResource(R.string.address_label_detail),
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -441,7 +446,7 @@ fun RoomDetailScreen(
                                     )
                                     Spacer(modifier = Modifier.width(2.dp))
                                     Text(
-                                        text = "${room.landlordRating} • SĐT: ${room.landlordPhone}",
+                                        text = stringResource(R.string.landlord_rating_phone_format, room.landlordRating, room.landlordPhone),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -453,14 +458,14 @@ fun RoomDetailScreen(
                             onClick = {
                                 val smsIntent = Intent(Intent.ACTION_VIEW).apply {
                                     data = Uri.parse("smsto:${room.landlordPhone}")
-                                    putExtra("sms_body", "Xin chào, tôi quan tâm đến phòng trọ: ${room.title}")
+                                    putExtra("sms_body", strSmsBody)
                                 }
                                 context.startActivity(smsIntent)
                             }
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.Message,
-                                contentDescription = "Nhắn tin",
+                                contentDescription = stringResource(R.string.message_landlord_desc),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
@@ -471,7 +476,7 @@ fun RoomDetailScreen(
 
                 // Utility Prices
                 Text(
-                    text = "Chi phí hàng tháng",
+                    text = stringResource(R.string.monthly_expenses),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -496,7 +501,7 @@ fun RoomDetailScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
-                                Text("Tiền điện", style = MaterialTheme.typography.labelSmall)
+                                Text(stringResource(R.string.electricity_fee), style = MaterialTheme.typography.labelSmall)
                                 Text(room.electricityPrice, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                             }
                         }
@@ -518,7 +523,7 @@ fun RoomDetailScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Column {
-                                Text("Tiền nước", style = MaterialTheme.typography.labelSmall)
+                                Text(stringResource(R.string.water_fee), style = MaterialTheme.typography.labelSmall)
                                 Text(room.waterPrice, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
                             }
                         }
@@ -529,7 +534,7 @@ fun RoomDetailScreen(
 
                 // Amenities
                 Text(
-                    text = "Tiện ích phòng",
+                    text = stringResource(R.string.room_amenities),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -569,7 +574,7 @@ fun RoomDetailScreen(
 
                 // Description
                 Text(
-                    text = "Mô tả chi tiết",
+                    text = stringResource(R.string.detailed_description),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )

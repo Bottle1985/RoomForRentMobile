@@ -29,8 +29,10 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.model.DefaultAmenities
 import com.bottle.roomforrent.model.FilterState
 import com.bottle.roomforrent.model.RoomCategory
@@ -66,7 +68,7 @@ fun FilterBottomSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Lọc tìm kiếm",
+                    text = stringResource(R.string.filter_sheet_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
@@ -74,13 +76,13 @@ fun FilterBottomSheet(
                     IconButton(onClick = onResetFilters) {
                         Icon(
                             imageVector = Icons.Default.Refresh,
-                            contentDescription = "Đặt lại"
+                            contentDescription = stringResource(R.string.reset_filter_desc)
                         )
                     }
                     IconButton(onClick = onDismiss) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Đóng"
+                            contentDescription = stringResource(R.string.close_sheet_desc)
                         )
                     }
                 }
@@ -90,7 +92,7 @@ fun FilterBottomSheet(
 
             // Price Range Slider
             Text(
-                text = "Mức giá tối đa: ${filterState.maxPrice.toInt()} triệu / tháng",
+                text = stringResource(R.string.max_price_format, filterState.maxPrice.toInt()),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
@@ -106,7 +108,7 @@ fun FilterBottomSheet(
 
             // Room Category Filter
             Text(
-                text = "Loại phòng",
+                text = stringResource(R.string.room_category_label),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
@@ -129,7 +131,7 @@ fun FilterBottomSheet(
 
             // District Filter
             Text(
-                text = "Khu vực (Quận / Huyện)",
+                text = stringResource(R.string.district_label_sheet),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
@@ -152,7 +154,7 @@ fun FilterBottomSheet(
 
             // Amenities Filter
             Text(
-                text = "Tiện ích mong muốn",
+                text = stringResource(R.string.amenities_desired),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
@@ -191,13 +193,13 @@ fun FilterBottomSheet(
                     onClick = onResetFilters,
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Xóa bộ lọc")
+                    Text(stringResource(R.string.clear_filter_button))
                 }
                 Button(
                     onClick = onDismiss,
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Áp dụng")
+                    Text(stringResource(R.string.apply_filter_button))
                 }
             }
         }

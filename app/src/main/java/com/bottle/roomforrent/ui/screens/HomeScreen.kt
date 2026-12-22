@@ -49,9 +49,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bottle.roomforrent.R
 import com.bottle.roomforrent.model.RoomCategory
 import com.bottle.roomforrent.ui.components.FilterBottomSheet
 import com.bottle.roomforrent.ui.components.RoomCard
@@ -119,7 +121,7 @@ fun HomeScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column {
                             Text(
-                                text = "PhongTroFind",
+                                text = stringResource(R.string.app_name),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -133,7 +135,7 @@ fun HomeScreen(
                                 )
                                 Spacer(modifier = Modifier.width(2.dp))
                                 Text(
-                                    text = "TP. Hồ Chí Minh",
+                                    text = stringResource(R.string.city_hcm),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -165,7 +167,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.FilterList,
-                                contentDescription = "Lọc",
+                                contentDescription = stringResource(R.string.filter_button_desc),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -178,11 +180,11 @@ fun HomeScreen(
                 OutlinedTextField(
                     value = filterState.searchQuery,
                     onValueChange = { viewModel.updateSearchQuery(it) },
-                    placeholder = { Text("Tìm tên đường, quận, từ khóa...") },
+                    placeholder = { Text(stringResource(R.string.search_placeholder)) },
                     leadingIcon = {
                         Icon(
                             imageVector = Icons.Default.Search,
-                            contentDescription = "Tìm kiếm"
+                            contentDescription = stringResource(R.string.search_icon_desc)
                         )
                     },
                     trailingIcon = {
@@ -190,7 +192,7 @@ fun HomeScreen(
                             IconButton(onClick = { viewModel.updateSearchQuery("") }) {
                                 Icon(
                                     imageVector = Icons.Default.Clear,
-                                    contentDescription = "Xóa tìm kiếm"
+                                    contentDescription = stringResource(R.string.clear_search_desc)
                                 )
                             }
                         }
@@ -271,7 +273,7 @@ fun HomeScreen(
                                     )
                                     Spacer(modifier = Modifier.width(4.dp))
                                     Text(
-                                        text = "AN TÂM THUÊ PHÒNG",
+                                        text = stringResource(R.string.banner_tag),
                                         color = Color.White.copy(alpha = 0.9f),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold
@@ -279,13 +281,13 @@ fun HomeScreen(
                                 }
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "100% phòng được xác thực chính chủ",
+                                    text = stringResource(R.string.banner_title),
                                     color = Color.White,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = "Không lo ép giá - Không lo lừa đảo",
+                                    text = stringResource(R.string.banner_subtitle),
                                     color = Color.White.copy(alpha = 0.85f),
                                     style = MaterialTheme.typography.bodySmall
                                 )
@@ -303,7 +305,7 @@ fun HomeScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Danh sách phòng cho thuê (${rooms.size})",
+                        text = stringResource(R.string.rooms_list_title_format, rooms.size),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
@@ -336,14 +338,14 @@ fun HomeScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Không tìm thấy phòng phù hợp",
+                            text = stringResource(R.string.empty_rooms_title),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = "Hãy thử thay đổi từ khóa hoặc bộ lọc tìm kiếm.",
+                            text = stringResource(R.string.empty_rooms_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
                         )
@@ -360,17 +362,5 @@ fun HomeScreen(
                 )
             }
         }
-    }
-}
-
-@androidx.compose.ui.tooling.preview.Preview(showBackground = true)
-@Composable
-fun HomeScreenPreview() {
-    val viewModel = androidx.compose.runtime.remember { RoomViewModel() }
-    com.bottle.roomforrent.ui.theme.RoomForRentTheme {
-        HomeScreen(
-            viewModel = viewModel,
-            onRoomClick = {}
-        )
     }
 }

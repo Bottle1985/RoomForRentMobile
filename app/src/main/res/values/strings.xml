@@ -1,3 +1,130 @@
 <resources>
+    <!-- App & Common -->
     <string name="app_name">RoomForRent</string>
+    <string name="city_hcm">TP. Hồ Chí Minh</string>
+    <string name="filter_button_desc">Lọc</string>
+    <string name="search_placeholder">Tìm tên đường, quận, từ khóa…</string>
+    <string name="search_icon_desc">Tìm kiếm</string>
+    <string name="clear_search_desc">Xóa tìm kiếm</string>
+
+    <!-- Home Screen Banner -->
+    <string name="banner_tag">AN TÂM THUÊ PHÒNG</string>
+    <string name="banner_title">100% phòng được xác thực chính chủ</string>
+    <string name="banner_subtitle">Không lo ép giá - Không lo lừa đảo</string>
+
+    <!-- Home Screen -->
+    <string name="rooms_list_title_format">Danh sách phòng cho thuê (%d)</string>
+    <string name="empty_rooms_title">Không tìm thấy phòng phù hợp</string>
+    <string name="empty_rooms_subtitle">Hãy thử thay đổi từ khóa hoặc bộ lọc tìm kiếm.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_favorites">Yêu thích</string>
+    <string name="nav_post">Đăng tin</string>
+    <string name="nav_profile">Cá nhân</string>
+
+    <!-- Favorites Screen -->
+    <string name="favorites_header_title">Phòng trọ đã lưu</string>
+    <string name="favorites_count_format">%d phòng trọ yêu thích</string>
+    <string name="empty_favorites_title">Chưa lưu phòng trọ nào</string>
+    <string name="empty_favorites_subtitle">Nhấn vào biểu tượng trái tim ở danh sách phòng để lưu lại phòng trọ bạn yêu thích.</string>
+    <string name="explore_rooms_button">Khám phá phòng ngay</string>
+
+    <!-- Post Room Screen -->
+    <string name="post_room_header_title">Đăng tin cho thuê phòng</string>
+    <string name="post_room_header_subtitle">Kết nối trực tiếp với người thuê phòng</string>
+    <string name="post_title_label">Tiêu đề tin đăng *</string>
+    <string name="post_title_placeholder">VD: Phòng trọ gác đúc, ban công gần ĐH HUTECH</string>
+    <string name="post_category_label">Loại hình phòng *</string>
+    <string name="price_label">Giá (tr/tháng)</string>
+    <string name="deposit_label">Cọc (tr)</string>
+    <string name="area_label">Diện tích m²</string>
+    <string name="address_label">Địa chỉ chi tiết *</string>
+    <string name="address_placeholder">VD: 128/15 Điện Biên Phủ, Phường 15</string>
+    <string name="district_label">Quận / Huyện *</string>
+    <string name="landlord_name_label">Tên chủ nhà / LH</string>
+    <string name="landlord_name_placeholder">Chú Minh</string>
+    <string name="phone_label">Số điện thoại *</string>
+    <string name="amenities_label">Tiện ích có sẵn</string>
+    <string name="description_label">Mô tả chi tiết phòng trọ</string>
+    <string name="description_placeholder">Mô tả về tình trạng phòng, giờ giấc, nội thất, khu vực xung quanh…</string>
+    <string name="post_error_missing_fields">Vui lòng nhập đầy đủ tiêu đề, địa chỉ và số điện thoại!</string>
+    <string name="default_room_description">Phòng trọ đẹp, an ninh, thoáng mát.</string>
+    <string name="default_landlord_name">Chủ trọ</string>
+    <string name="post_success_toast">Đã đăng tin thành công!</string>
+    <string name="post_button_text">ĐĂNG TIN NGAY</string>
+
+    <!-- Profile Screen -->
+    <string name="profile_name">Nguyễn Văn Anh</string>
+    <string name="profile_contact">0987 654 321 • vananh@email.com</string>
+    <string name="landlord_mode_title">Chế độ Chủ Nhà Cho Thuê</string>
+    <string name="renter_mode_title">Chế độ Người Tìm Phòng</string>
+    <string name="landlord_mode_subtitle">Quản lý phòng trọ &amp; đăng tin</string>
+    <string name="renter_mode_subtitle">Tìm kiếm &amp; lưu phòng trọ</string>
+    <string name="stat_posted_rooms">Tin đã đăng</string>
+    <string name="stat_favorite_rooms">Phòng đã lưu</string>
+    <string name="stat_appointments">Lịch hẹn xem</string>
+    <string name="section_management">Quản lý &amp; Tiện ích</string>
+    <string name="menu_my_posts">Tin đăng của tôi</string>
+    <string name="menu_my_posts_sub">Quản lý phòng đã đăng cho thuê</string>
+    <string name="toast_open_my_posts">Mở trang danh sách tin đăng</string>
+    <string name="menu_appointments">Lịch hẹn xem phòng</string>
+    <string name="menu_appointments_sub">Theo dõi các cuộc hẹn sắp tới</string>
+    <string name="toast_open_appointments">Mở trang lịch hẹn</string>
+    <string name="menu_contracts">Hợp đồng &amp; Tiền cọc</string>
+    <string name="menu_contracts_sub">Quản lý hợp đồng thuê phòng điện tử</string>
+    <string name="toast_open_contracts">Mở trang quản lý hợp đồng</string>
+    <string name="menu_verify">Xác minh Chủ Trọ Uy Tín</string>
+    <string name="menu_verify_sub">Tăng 80% tỷ lệ người xem phòng</string>
+    <string name="toast_send_verify">Gửi yêu cầu xác minh chủ trọ</string>
+    <string name="section_settings">Cài đặt &amp; Hỗ trợ</string>
+    <string name="menu_help">Trung tâm trợ giúp &amp; Hotline</string>
+    <string name="menu_help_sub">Tổng đài 1900 1234 (8:00 – 21:00)</string>
+    <string name="toast_call_hotline">Gọi tổng đài hỗ trợ 1900 1234</string>
+    <string name="menu_security">Bảo mật &amp; Đổi mật khẩu</string>
+    <string name="menu_security_sub">Cập nhật mật khẩu tài khoản</string>
+    <string name="toast_change_password">Trang đổi mật khẩu</string>
+    <string name="menu_logout">Đăng xuất tài khoản</string>
+    <string name="toast_logout">Đã đăng xuất tài khoản</string>
+
+    <!-- Room Detail Screen -->
+    <string name="room_not_found">Không tìm thấy thông tin phòng</string>
+    <string name="room_detail_title">Chi tiết phòng trọ</string>
+    <string name="back_desc">Quay lại</string>
+    <string name="share_chooser_title">Chia sẻ phòng trọ</string>
+    <string name="share_text_format">Xem phòng trọ này: %1$s - Giá: %2$.1f tr/tháng tại %3$s</string>
+    <string name="schedule_toast_format">Đã gửi yêu cầu hẹn lịch xem phòng đến %1$s!</string>
+    <string name="schedule_button">Hẹn xem phòng</string>
+    <string name="call_landlord_button">Gọi chủ nhà</string>
+    <string name="verified_room">Phòng đã xác thực</string>
+    <string name="created_date_format">Đăng %1$s</string>
+    <string name="price_label_detail">Giá thuê</string>
+    <string name="area_label_detail">Diện tích</string>
+    <string name="deposit_label_detail">Tiền cọc</string>
+    <string name="address_label_detail">Địa chỉ phòng</string>
+    <string name="phone_prefix">SĐT: </string>
+    <string name="message_landlord_desc">Nhắn tin</string>
+    <string name="sms_body_format">Xin chào, tôi quan tâm đến phòng trọ: %1$s</string>
+    <string name="monthly_expenses">Chi phí hàng tháng</string>
+    <string name="electricity_fee">Tiền điện</string>
+    <string name="water_fee">Tiền nước</string>
+    <string name="room_amenities">Tiện ích phòng</string>
+    <string name="detailed_description">Mô tả chi tiết</string>
+    <string name="deposit_format">%1$.1f tr</string>
+    <string name="landlord_rating_phone_format">%1$.1f • SĐT: %2$s</string>
+
+    <!-- Room Card & Filter Bottom Sheet -->
+    <string name="price_per_month_format">%.1f triệu/tháng</string>
+    <string name="area_format">%.0f m²</string>
+    <string name="verified_badge">Đã xác thực</string>
+    <string name="filter_sheet_title">Lọc tìm kiếm</string>
+    <string name="reset_filter_desc">Đặt lại</string>
+    <string name="close_sheet_desc">Đóng</string>
+    <string name="max_price_format">Mức giá tối đa: %d triệu / tháng</string>
+    <string name="room_category_label">Loại phòng</string>
+    <string name="district_label_sheet">Khu vực (Quận / Huyện)</string>
+    <string name="amenities_desired">Tiện ích mong muốn</string>
+    <string name="clear_filter_button">Xóa bộ lọc</string>
+    <string name="apply_filter_button">Áp dụng</string>
+    <string name="save_room_desc">Lưu phòng</string>
 </resources>
